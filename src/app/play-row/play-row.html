@@ -1,0 +1,27 @@
+
+<td><span class="play-row-counter" 
+    [style.background-color]="disabled() ? 'white' : 'rgb(200,200,100)'">{{ count() }}</span></td>
+
+<td><app-item #itemRef1 [isLocked]="disabled()" [isCovered]="false"
+    [style.pointer-events]="disabled() ? 'none' : 'auto'"
+    (click)="rotate(itemRef1)"></app-item></td>
+
+<td><app-item #itemRef2 [isLocked]="disabled()" [isCovered]="false"
+    [style.pointer-events]="disabled() ? 'none' : 'auto'"
+    (click)="rotate(itemRef2)"></app-item></td>
+
+<td><app-item #itemRef3 [isLocked]="disabled()" [isCovered]="false"
+    [style.pointer-events]="disabled() ? 'none' : 'auto'"
+    (click)="rotate(itemRef3)"></app-item></td>
+
+<td><app-item #itemRef4 [isLocked]="disabled()" [isCovered]="false"
+    [style.pointer-events]="disabled() ? 'none' : 'auto'"
+    (click)="rotate(itemRef4)"></app-item></td>
+
+<td><button [disabled]="disabled()" (click)="submitGuess()" 
+    class="play-row-guess">Guess</button></td>
+
+<td class="play-row-spacer"></td>
+
+<td><span class="play-row-score">{{ score() }}</span></td>
+

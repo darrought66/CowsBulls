@@ -1,0 +1,17 @@
+span.control-row, button.control-row {
+  font-family: Papyrus; 
+  font-size: 30px;               
+  text-align: center;            
+  padding-left: 5px;
+  padding-right: 5px;
+
+}
+div.control-row {
+    display: flex;
+    justify-content: center; /* Centers them horizontally */
+    align-items: center;     /* Centers them vertically */
+    gap: 10px;               /* Adds space between the two spans */
+    height: 100px;           /* Optional: just to see vertical centering */
+    border: 1px solid #ccc;
+    background-color: rgb(240, 235, 180);
+}

@@ -1,0 +1,13 @@
+
+review static website
+push to github
+upload to aws
+
+fix bug with itm locking
+fix item cover
+add menu
+comment
+format
+review docs
+push to github
+upload to aws

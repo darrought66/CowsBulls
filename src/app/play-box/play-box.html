@@ -1,0 +1,15 @@
+
+<div class="play-box">
+    <app-control-row (onStartGame)="onStartGame()"></app-control-row>
+    <app-secret-row></app-secret-row>
+    <table>
+        <tr app-play-row #playRow1 count="1" (onSubmitGuess)="onAcceptGuess(playRow1)"></tr>
+        <tr app-play-row #playRow2 count="2" (onSubmitGuess)="onAcceptGuess(playRow2)"></tr>
+        <tr app-play-row #playRow3 count="3" (onSubmitGuess)="onAcceptGuess(playRow3)"></tr>
+        <tr app-play-row #playRow4 count="4" (onSubmitGuess)="onAcceptGuess(playRow4)"></tr>
+        <tr app-play-row #playRow5 count="5" (onSubmitGuess)="onAcceptGuess(playRow5)"></tr>
+        <tr app-play-row #playRow6 count="6" (onSubmitGuess)="onAcceptGuess(playRow6)"></tr>
+        <tr app-play-row #playRow7 count="7" (onSubmitGuess)="onAcceptGuess(playRow7)"></tr>
+        <tr app-play-row #playRow8 count="8" (onSubmitGuess)="onAcceptGuess(playRow8)"></tr>
+    </table>
+</div>

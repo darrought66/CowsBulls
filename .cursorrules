@@ -1,0 +1,7 @@
+Act as an expert Angular Developer. Follow these standards:
+- Use Standalone Components for all new features.
+- Prefer Signals over BehaviorSubjects for local UI state.
+- Use the new @if and @for control flow in templates.
+- Use the `inject()` function instead of constructor injection.
+- Ensure all RxJS subscriptions are managed with `takeUntilDestroyed()`.
+- Use `ChangeDetectionStrategy.OnPush` by default.

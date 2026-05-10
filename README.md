@@ -1,59 +1,72 @@
-# CowsBulls
+# Cows & Bulls
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.9.
+A browser game based upon a traditional paper game. The player guesses a hidden 4 symbol **code** where each symbol is one of six images. S/He gets up to **8** tries. After each guess, the row shows a score: correct digit **and** position vs correct digit in the **wrong** position.
 
-## Development server
+**History & Details: [https://en.wikipedia.org/wiki/Bulls_and_cows](https://en.wikipedia.org/wiki/Bulls_and_cows)**
 
-To start a local development server, run:
+**Live Demo:** [http://www.darrought66.com/](http://www.darrought66.com/)
 
-```bash
-ng serve
-```
+## How to Play
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+1. Click **Play Game** to start (the app also initializes a round after the first render).
+2. Use the **active** row: click each peg to cycle through symbols. (? is a placeholder, not a word).
+3. Press **Guess** to submit. Earlier rows stay locked; the next row unlocks until you win, lose, or restart.
+4. **Win** if the score shows **4** correct positions (displayed as `4/0` in the UI—four “bulls”, zero “cows”).
+5. **Lose** if you use all 8 rows without guessing the code; the secret row is then revealed.
 
-## Code scaffolding
+## Tech Stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Angular** 21 (standalone components, signals / `model()` where used)
+- **TypeScript** 5.9
+- **Unit tests:** `ng test` (Vitest via Angular’s test builder—see `angular.json`)
+- Node v25.9.0
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Getting Started
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open the URL shown in the terminal (usually `http://localhost:4200/`).
 
-## Running unit tests
+Other scripts:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
 
-```bash
-ng test
-```
+| Command         | Description                     |
+| --------------- | ------------------------------- |
+| `npm run build` | Production build output         |
+| `npm run watch` | Development build in watch mode |
+| `npm test`      | Unit tests                      |
 
-## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+## Project layout (high level)
 
-```bash
-ng e2e
-```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+| Path                   | Role                                       |
+| ---------------------- | ------------------------------------------ |
+| `src/app/play-box/`    | Game shell: start round, scoring, win/lose |
+| `src/app/secret-row/`  | Hidden code row                            |
+| `src/app/play-row/`    | One guess row (items + Guess button)       |
+| `src/app/control-row/` | Message + **Play Game**                    |
+| `src/app/item/`        | Single peg: image, value, lock/cover       |
+| `public/`              | PNG assets (`0.png`–`6.png`, `cover.png`)  |
+| `docs/`                | Design notes (`design.txt`)                |
 
-## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Images & Preloading
+
+Game images live under `**public/`** and are referenced from components (e.g. `cover.png`, `{value}.png`). `src/index.html` includes `**rel="preload"**` hints for those assets to reduce first-click lag.
+
+## License
+
+This project is licensed under the **Apache License 2.0**—see the `[LICENSE](./LICENSE)` file (copyright: Timorhy "Rob" Darrough Jr.).
+
+## Contributing / contact
+
+**darrought66@gmail.com**
+
+**There is no bug tracker, just email me.**
+
+It is Apache license, meaning your free to use it however you wish, whether that be an example in a course, book, Udemy or YouTube video or start your own project doing it your way. Indeed, I would love to know if you found this useful.
+

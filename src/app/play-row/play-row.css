@@ -1,0 +1,22 @@
+.play-row-counter, .play-row-score {
+  font-family: Papyrus; 
+  font-size: 30px;               
+  text-align: center;            
+  align-items: center;
+  border: 1px solid black;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+.play-row-score {
+  display: inline-block;
+  width: 80px;
+}
+.play-row-spacer {
+    width: 100px;
+}
+.play-row-guess {
+  font-family: Papyrus; 
+  font-size: 20px;               
+  text-align: center;            
+  align-items: center;
+}
