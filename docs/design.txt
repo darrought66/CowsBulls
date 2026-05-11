@@ -1,57 +1,100 @@
-
 PlayBox
-    master container and controller
-    html table
-    1. secret row
-    2. control row
-    3 - 10. 8 play rows
-    startGame: initialize everything
-    acceptGuess: accept players guess, compute and push outcome
+  Selector: `app-play-box`
+  Role: game orchestrator and parent container.
+  Child contracts:
+  - `secretRow: SecretRow`
+  - `controlRow: ControlRow`
+  - `rows: PlayRow[]` (8 rows)
+  State:
+  - `currentPlayRow: number` (active guess index, 0..7)
+  Public methods:
+  - `onStartGame(): void`
+    - clears all rows, enables first row, disables others
+    - covers secret and generates new 4-value answer in [1..6]
+    - sets control message to `"Good Luck"`
+  - `onAcceptGuess(playRow: PlayRow): void`
+    - disables current row, scores guess, writes row score
+    - win on `"4/0"` -> `onPlayerWon()`
+    - lose on row 8 submission -> `onPlayerLost()`
+    - otherwise advances to next row
+  - `computeScore(guess: number[], answer: number[]): string`
+    - returns `"bulls/cows"`
+  - `onPlayerWon(): void` / `onPlayerLost(): void`
+    - sets message `"You Won"` / `"You Lost"`
+    - uncovers secret
+  - `clearPlayRows(): void`
+    - sets all row item values to `0` and clears row scores
+  - `generateSecretCode(): void`
+    - creates 4 random values in [1..6] and stores in secret row
+  Lifecycle:
+  - auto-calls `onStartGame()` via `afterNextRender`.
 
 SecretRow
-    holds the computer generated code which the player is trying to guess.
-    a table row with 8 columns
-    1-8. center 4 Items in thier own table
-    coverValues: have items display covers
-    uncoverValues: have items display value images
-    setValues: set items values
-    getValues: get item values
-    items are always locked
+  Selector: `app-secret-row`
+  Role: stores and displays hidden 4-item answer.
+  Template contract:
+  - label `"My Secret Code:"`
+  - 4 `Item` children, locked and initially covered
+  State:
+  - `items: Item[]` (view query)
+  Public methods:
+  - `cover(): void`
+  - `uncover(): void`
+  - `setSecretValues(vals: number[]): void` (expects 4 values)
+  - `readValues(): number[]` (returns 4 values)
 
 ControlRow
-    a table row with 8 columns
-    1-6. text field for reporting "You Won" or "You Lost"
-    7-8. a "Play Game" button.
-    message: "You Won" or "You Lost"
-    button: initialize the game
-    
+  Selector: `app-control-row`
+  Role: status display and game reset trigger.
+  Template contract:
+  - message text
+  - `"Play Game"` button
+  State:
+  - `message: model<string>` (default `"Good Luck"`)
+  Outputs:
+  - `onStartGame: output<void>`
+  Public methods:
+  - `startGame(): void` (emits `onStartGame`)
+
 PlayRow
-    a table row with 8 columns
-    1. guess number
-    2-5. Items
-    6. a button to submit the guess
-    7. a blank TD for spacing
-    8. results of guess
-    isLocked: can be played or not
-    clearValues: set values of Items to 0
-    getValues: get values of Items
-    setScore: put scoring of guess
+  Selector: `[app-play-row]`
+  Role: single guess entry row.
+  Template contract (8 columns):
+  1. guess row number
+  2-5. 4 guess `Item`s
+  6. `"Guess"` button
+  7. spacer
+  8. score text
+  Inputs:
+  - `count: input<string>` (display row number)
+  State:
+  - `disabled: model<boolean>`
+  - `score: model<string | undefined>`
+  - `items: Item[]` (view query)
+  Outputs:
+  - `onSubmitGuess: output<void>`
+  Public methods:
+  - `enable(): void` (unlocks row and items)
+  - `disable(): void` (locks row and items)
+  - `readValues(): number[]` (returns 4 guessed values)
+  - `submitGuess(): void` (emits submit event)
+  - `rotate(child: Item): void` (delegates item rotation)
 
 Item
-    an image tag with an associated integral value, 0 to 6.
-    the integer values correspond to different images.
-    ordinarilly it displays the image associated to the value.
-    ordinarilly clicking on it will rotate through the values 1 - 6.
-    0 represents an unclicked component with a corresponding question mark image.
-    there is also an isCovered property that causes the component to not display 
-    the image corresponding to the value, but rather cover.png. 
-
-    value: integer from 0 to 6
-    isCovered: boolean
-    lock: will not respond to clicks
-    unlock: will respond to clicks
-    setValue: sets value
-    getValue: returns value
-    rotate: increments value 1 through 7
-    cover: displays cover
-    uncover: displays value image
+  Selector: `app-item`
+  Role: image-backed token with selectable value.
+  State:
+  - `value: model<number>` (default `0`)
+  - `isLocked: model<boolean>`
+  - `isCovered: model<boolean>`
+  Rendering contract:
+  - covered: `cover.png`
+  - uncovered: `<value>.png` (example `1.png`)
+  - locked: pointer events disabled
+  Public methods:
+  - `rotate(): void`
+    - increments value
+    - wraps `6 -> 1`
+  Rules:
+  - `0` is initial/unset value.
+  - active game values are in range [1..6].
