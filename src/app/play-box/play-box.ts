@@ -18,6 +18,7 @@ export class PlayBox {
 
   constructor() {
     afterNextRender(() => {
+      // Wait until child row queries exist, then initialize game state.
       this.onStartGame();
     });
   }
@@ -42,13 +43,13 @@ export class PlayBox {
     this.controlRow()?.message.set("Good Luck");
   }
 
-  // PlayRow button will call this method. 
+  // Called when a PlayRow emits onSubmitGuess.
   onAcceptGuess(playRow: PlayRow) {
 
     // first, prevent the user from changing the row after submitting his guess
     this.rows()[this.currentPlayRow].disable();
 
-    // compare players guess agianst the secret code.
+    // Compare player's guess against the current secret code.
     let guess = playRow.readValues();
     let answer = this.secretRow()?.readValues();
     let score = "0/0"
@@ -58,7 +59,7 @@ export class PlayBox {
     }
     playRow.score.set(score);
 
-    // player wins when he guess all four values in code correctly.
+    // Player wins when all four values are exact-position matches.
     if(score == "4/0") {
       this.onPlayerWon();
       return;
@@ -80,18 +81,20 @@ export class PlayBox {
     let bulls = 0;
     let cows = 0;
 
+    // Bulls: right value in the right position.
     for(let i = 0; i < 4; i++) {
       if(guess[i] == answer[i])
         bulls += 1;
     }
 
     for(let i = 1; i <= 6; i++) {
-      // count number of color in each set and take minimum.
+      // Cows + bulls: total shared occurrences by value, regardless of position.
       let p = guess.filter(n => n == i).length;
       let q = answer.filter((n) => n == i).length;
       cows += Math.min(p, q);
     }
 
+    // Remove bulls to leave only "right value, wrong position" matches.
     cows -= bulls;
  
     return bulls + "/" + cows;

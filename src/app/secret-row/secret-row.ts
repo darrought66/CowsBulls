@@ -8,6 +8,7 @@ import { Item } from '../item/item';
   styleUrl: './secret-row.css',
 })
 export class SecretRow {
+  // The secret code is represented by the four child Item components.
   items = viewChildren(Item);
 
   cover() {
@@ -23,6 +24,7 @@ export class SecretRow {
   }
 
   setSecretValues(vals: number[]) {
+    // Caller provides 4 generated values in the range [1..6].
     for (let i = 0; i < vals.length; i++) {
       this.items()[i].value.set(vals[i]);
     }

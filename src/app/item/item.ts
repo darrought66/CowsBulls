@@ -8,19 +8,16 @@ import { Component, model } from '@angular/core';
 })
 export class Item {
 
-  // normally an item responds to clicks by incrementing its value. when locked
-  // then it stops responding to clicks. note that value can still be set by the
-  // setValue method. 
+  // Locked items ignore click rotation, but code can still set value directly.
   isLocked = model<boolean>();
 
-  // normally an item displays an image associated to its value. when covered
-  // then it displays the cover image.
+  // Covered items hide their value image and display cover.png instead.
   isCovered = model<boolean>();
 
-  // each item has a value 1 to 7. 0 plays the role similar to null.
+  // Valid gameplay values are 1..6. Value 0 is the initial "unset" state.
   value = model<number>(0);
 
-  // iterate through the values 1 through 7, then back to 1.
+  // Rotate through 1..6; if current value is 0, next value becomes 1.
   rotate() {
     let val = this.value();
     val += 1;
