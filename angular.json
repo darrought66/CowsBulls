@@ -17,12 +17,23 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "outputPath": "dist/cows-bulls",
             "browser": "src/main.ts",
+            "index": {
+              "input": "src/index.html",
+              "output": "cowsbulls.html"
+            },
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "output": "images/cowsbulls"
+              },
+              {
+                "glob": "styles.css",
+                "input": "src",
+                "output": "css/cowsbulls"
               }
             ],
             "styles": [
