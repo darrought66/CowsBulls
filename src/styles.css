@@ -64,4 +64,15 @@ section:target {
 	display: block; 
 }
 
-/* You can add global styles to this file, and also import other style files */
+.repository {
+	border: 2px solid white;
+	margin: 5px;
+	padding: 10px;
+	background-color: white;
+	color: black;
+}
+
+.repolink {
+	padding: 6px 2px;
+	background-color: #A4AA9F;
+}
